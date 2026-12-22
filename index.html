@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JD - Trợ lý Kinh doanh - WAVES GROUP</title>
+<meta name="claude:search" content="Thư mời ứng tuyển dạng bản mô tả công việc (JD) tại WAVES GROUP, mở đầu bằng phong bì thư đóng. Chỉ xem, không chỉnh sửa. Có bốn theme: monochrome, đa sắc, Giáng sinh (tuyết rơi) và Tết (cánh hoa rơi), kèm mục tham khảo kênh YouTube nghe nhạc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--desk:#e9e9e7;--paper:#fff;--ink:#1a1a1a;--mute:#5f5f5f;--line:#e3e3e3;--h:#111;--accent:#111;--bar:#111;--shadow:0 2px 6px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.10);
+    --env:#f4f4f2;--flap:#e2e2de;--seal:#111;--env-line:#d0d0cc}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--desk);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.8;transition:background .4s,color .4s;min-height:100vh}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  button,select{font:inherit}
+  .tools{position:fixed;top:12px;right:12px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:6px;border-radius:12px;border:1px solid var(--line);font-size:13px}
+  .tools button{border:1px solid #d6d6d6;background:#fff;color:#111;border-radius:8px;padding:6px 11px;cursor:pointer;font-weight:600}
+  .tools button.on{background:#111;color:#fff;border-color:#111}
+  .hide{display:none!important}
+  #fxbtn{display:none}
+
+  /* PHONG BÌ */
+  .cover{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:90px 16px 40px}
+  .cover.gone{display:none}
+  .cover-inner{width:min(560px,92vw);text-align:center}
+  .ck{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+  .ct{font-size:clamp(24px,5vw,34px);font-weight:700;line-height:1.25;color:var(--h);margin:0 0 14px}
+  .pick{margin:0 0 26px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1a1a1a;font-weight:600;font-size:15px;min-width:min(340px,80vw)}
+  .env-btn{all:unset;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent;position:relative}
+  .env-btn:focus-visible{outline:3px solid var(--accent);outline-offset:8px;border-radius:8px}
+  .env{position:relative;width:100%;aspect-ratio:1.55/1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.22));transition:transform .3s}
+  .env-btn:hover .env{transform:translateY(-4px)}
+  .env-body{position:absolute;inset:0;background:var(--env);border:1px solid var(--env-line);border-radius:6px}
+  .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .7s cubic-bezier(.5,0,.2,1),z-index 0s .35s;z-index:3}
+  .pocket{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:6px;background:
+     linear-gradient(to top right,transparent 49.6%,var(--env-line) 50%,transparent 50.4%) left/50.5% 100% no-repeat,
+     linear-gradient(to top left,transparent 49.6%,var(--env-line) 50%,transparent 50.4%) right/50.5% 100% no-repeat,
+     linear-gradient(to top,transparent 49.6%,var(--env-line) 50%,transparent 50.4%) bottom/100% 50% no-repeat}
+  .seal{position:absolute;left:50%;top:58%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;z-index:4;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:opacity .3s,transform .4s}
+  .hint{margin-top:34px;color:var(--mute);font-size:14px;font-weight:600;letter-spacing:.02em}
+  .env-btn.opening .flap{transform:rotateX(180deg);z-index:0}
+  .env-btn.opening .seal{opacity:0;transform:scale(.6)}
+  .env-btn.opening .hint{opacity:0}
+  @media (prefers-reduced-motion:reduce){.flap,.seal{transition:none!important}}
+
+  /* THƯ */
+  .letter{position:relative;z-index:1;max-width:740px;margin:70px auto 60px;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:52px 56px 56px;overflow:hidden}
+  .letter.hidden{display:none}
+  .letter.reveal{animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .letter::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--bar)}
+  .brand{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  h1{font-size:34px;font-weight:700;line-height:1.25;margin:0 0 6px;color:var(--h)}
+  .sub{color:var(--mute);margin:0 0 28px;font-size:17px}
+  h2{font-size:19px;font-weight:700;margin:34px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--h)}
+  table{border-collapse:collapse;width:100%;margin:6px 0 4px}
+  td{padding:9px 12px 9px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+  td:first-child{width:210px;color:var(--mute);font-weight:600}
+  ul{margin:8px 0;padding-left:24px}
+  li{margin:6px 0}
+  p{margin:10px 0}
+  a{color:var(--accent);font-weight:600}
+  .note{color:var(--mute);font-size:15px}
+  #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(17,17,17,.92);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:30;display:none}
+
+  /* THEME */
+  body.mono{--desk:#e9e9e7;--bar:#111;--accent:#111;--h:#111}
+  body.multi{--desk:#eef0f5;--bar:linear-gradient(90deg,#0a84ff,#30b0c7,#34c759,#ff9f0a,#ff375f,#bf5af2);--accent:#0a84ff;--h:#1d1d1f;--env:#eef4ff;--flap:#d6e4ff;--seal:linear-gradient(135deg,#0a84ff,#bf5af2);--env-line:#c4d6f5}
+  body.multi h2:nth-of-type(6n+1){color:#0a84ff}
+  body.multi h2:nth-of-type(6n+2){color:#008ea3}
+  body.multi h2:nth-of-type(6n+3){color:#1f8a3a}
+  body.multi h2:nth-of-type(6n+4){color:#c76a00}
+  body.multi h2:nth-of-type(6n+5){color:#d6204a}
+  body.multi h2:nth-of-type(6n+6){color:#7a3fd1}
+  body.noel{--desk:#0f3d2b;--paper:#fffaf0;--ink:#1f2d24;--mute:#55655b;--line:#e7dcc3;--h:#9b1230;--accent:#1f7a4d;--bar:linear-gradient(90deg,#9b1230 0 33%,#1f7a4d 33% 66%,#e0a526 66%);--env:#fff6e3;--flap:#f0e0b8;--seal:#9b1230;--env-line:#e2cf9f;color:#fff}
+  body.noel{background:linear-gradient(180deg,#0b3324,#165038) fixed}
+  body.noel .ck{color:#f4e6c2}
+  body.noel .ct,body.noel .hint{color:#fff}
+  body.tet{--paper:#fff7e6;--ink:#3a1410;--mute:#7a4b3e;--line:#efd49b;--h:#b3122c;--accent:#a8741a;--bar:linear-gradient(90deg,#b3122c,#e0a526,#b3122c);--env:#fff0d2;--flap:#f5d88a;--seal:#b3122c;--env-line:#e8c274;color:#fff}
+  body.tet{background:linear-gradient(180deg,#7a0f1d,#a51a2c) fixed}
+  body.tet .ck,body.tet .ct,body.tet .hint{color:#ffe9b0}
+  body.tet .letter{color:#3a1410}
+  body.tet .pick{color:#3a1410}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .letter{margin:70px 12px 32px;padding:32px 22px 36px}
+    h1{font-size:26px}
+    h2{font-size:17px;margin-top:28px}
+    td:first-child{width:130px}
+    .tools{top:8px;right:8px;left:8px;justify-content:center}
+    .tools button{padding:5px 9px;font-size:12px}
+    .cover{padding:90px 12px 50px}
+  }
+</style>
+</head>
+<body class="mono">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="tools" id="tools">
+  <button data-theme="mono">Monochrome</button>
+  <button data-theme="multi">Đa sắc</button>
+  <button data-theme="noel">Giáng sinh</button>
+  <button data-theme="tet">Tết</button>
+  <button id="fxbtn">Hiệu ứng: bật</button>
+  <button id="backBtn" class="hide">Phong bì</button>
+</div>
+
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <p class="ck">Thư mời ứng tuyển</p>
+    <h1 class="ct" id="coverTitle">Trợ lý Kinh doanh</h1>
+    <select class="pick" id="pick" aria-label="Chọn thư"></select>
+    <button class="env-btn" id="envBtn" aria-label="Mở thư">
+      <div class="env">
+        <div class="env-body"></div>
+        <div class="pocket"></div>
+        <div class="flap"></div>
+        <div class="seal">W</div>
+      </div>
+      <div class="hint">Bấm vào phong bì để mở thư</div>
+    </button>
+  </div>
+</section>
+
+<main class="letter hidden" id="letter">
+  <div id="letterBody"></div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+// Nội dung các thư. Chỉ chủ sở hữu mới thay đổi được (qua claude.ai).
+var LETTERS=[{
+  id:'tro-ly-kinh-doanh',
+  label:'Trợ lý Kinh doanh',
+  html:
+'<p class="brand">WAVES GROUP · Tuyển dụng</p>'+
+'<h1>Trợ lý Kinh doanh</h1>'+
+'<p class="sub">Nhân viên Phát triển Nguồn cung &amp; Đối tác</p>'+
+'<table>'+
+'<tr><td>Vị trí</td><td>Trợ lý Kinh doanh</td></tr>'+
+'<tr><td>Số lượng</td><td>01</td></tr>'+
+'<tr><td>Báo cáo trực tiếp</td><td>Giám Đốc mảng Tài nguyên</td></tr>'+
+'<tr><td>Mức lương</td><td>8.000.000 – 15.000.000 VNĐ/tháng</td></tr>'+
+'<tr><td>Thu nhập bổ sung</td><td>Thưởng KPI</td></tr>'+
+'<tr><td>Hình thức làm việc</td><td>Full-time, tại văn phòng</td></tr>'+
+'</table>'+
+'<h2>Tóm tắt</h2>'+
+'<ul><li>Không telesales.</li><li>Cấp tài khoản Claude Pro, GPT Plus.</li><li>Được đào tạo kiến thức chuyên ngành, đăng ký khóa học đề xuất.</li><li>Làm việc trực tiếp với Giám đốc phụ trách Tài nguyên &amp; Phát triển kinh doanh.</li></ul>'+
+'<h2>I. Mục tiêu tóm tắt</h2>'+
+'<p>WAVES GROUP hoạt động trong lĩnh vực công nghệ, truyền thông và phát triển hệ sinh thái tài nguyên số, hướng tới mô hình vận hành dựa trên dữ liệu, AI và tự động hóa. Waves Group phát triển các kênh YouTube, Facebook… về nội dung âm nhạc (<a href="https://prnt.sc/rQ_60qXegcCT" target="_blank" rel="noopener">xem minh họa</a>), kết hợp với các đối tác làm show Anh Trai Say Hi, Anh Trai Vượt Ngàn Chông Gai,…</p>'+
+'<p>Chúng tôi tìm kiếm một Trợ lý Kinh doanh có tư duy nhạy bén, khả năng nghiên cứu, kết nối và giải quyết vấn đề, đồng hành cùng Quản lý mảng trong việc phát triển nguồn cung, xây dựng mạng lưới đối tác và tối ưu chi phí. Đây không phải vị trí trợ lý hành chính truyền thống. Bạn sẽ trực tiếp tham gia khâu nghiên cứu, tìm kiếm, đề xuất phương án và ứng dụng công nghệ để nâng cao hiệu quả công việc.</p>'+
+'<h2>II. Chi tiết công việc</h2>'+
+'<p><strong>Sản phẩm chính:</strong> Tài nguyên làm kênh (đặc thù ngành, trao đổi chi tiết trong phỏng vấn).<br><strong>Lĩnh vực:</strong> YouTube, MMO, tài nguyên số, âm nhạc.</p>'+
+'<p><strong>1. Phát triển nguồn cung &amp; đối tác (40%)</strong></p>'+
+'<ul><li>Tìm kiếm, khảo sát và đánh giá nhà cung cấp tài nguyên số, sản phẩm và dịch vụ công nghệ.</li><li>Đàm phán giá, kiểm soát chất lượng và tối ưu chi phí mua hàng.</li><li>Quản lý dữ liệu nhà cung cấp, duy trì và phát triển quan hệ đối tác.</li></ul>'+
+'<p><strong>2. Nghiên cứu &amp; hỗ trợ vận hành (30%)</strong></p>'+
+'<ul><li>Nghiên cứu thị trường, giá cả, xu hướng kinh doanh.</li><li>Phân tích dữ liệu, tính toán chi phí và đề xuất phương án triển khai.</li><li>Ứng dụng AI và công cụ công nghệ để nâng cao hiệu quả công việc.</li><li>Phối hợp nội bộ, theo dõi tiến độ và báo cáo kết quả.</li></ul>'+
+'<p><strong>3. Phát triển cộng đồng (20%)</strong></p>'+
+'<ul><li>Xây dựng và phát triển cộng đồng trò chuyện trên các nền tảng phù hợp (có công nghệ tự động hóa).</li><li>Duy trì nội dung, tương tác và kết nối thành viên.</li><li>Ứng dụng chatbot và công cụ tự động hóa trong quản lý cộng đồng.</li></ul>'+
+'<p><strong>4. Hỗ trợ vận hành (10%)</strong></p>'+
+'<ul><li>Hỗ trợ nghiên cứu, lập kế hoạch, điều phối và triển khai các nhiệm vụ kinh doanh trong mảng.</li><li>Phối hợp nội bộ, theo dõi tiến độ và báo cáo kết quả.</li></ul>'+
+'<h2>III. Yêu cầu ứng viên</h2>'+
+'<p><strong>Yêu cầu cơ bản</strong></p>'+
+'<ul><li>Ưu tiên ứng viên có từ 6 tháng kinh nghiệm tại vị trí Trợ lý Kinh doanh, Sales Admin, Thu mua, Purchasing, Business Development, Phát triển đối tác hoặc tương đương.</li><li>Không giới hạn chuyên ngành đào tạo.</li><li>Thành thạo máy tính văn phòng, sử dụng tốt Google Sheets, Docs, Drive.</li><li>Biết sử dụng AI để hỗ trợ nghiên cứu, phân tích và xử lý công việc.</li><li>Giao tiếp tiếng Anh (đọc hiểu, giao tiếp).</li></ul>'+
+'<p><strong>Ưu tiên</strong></p>'+
+'<ul><li>Làm việc độc lập, chủ động giải quyết vấn đề, theo sát công việc đến khi đạt kết quả.</li><li>Tư duy logic, phân tích dữ liệu, tính toán và đề xuất phương án.</li><li>Tư duy kinh doanh, nhạy bén với chi phí, hiệu quả, rủi ro và cơ hội.</li><li>Tìm kiếm, chọn lọc, kiểm chứng và tổng hợp thông tin từ nhiều nguồn.</li><li>Kỹ năng giao tiếp, đàm phán và xây dựng quan hệ đối tác.</li><li>Trung thực, cẩn trọng, ý thức kiểm soát rủi ro.</li><li>Nhanh nhạy với công nghệ, chủ động học hỏi công cụ mới.</li></ul>'+
+'<p class="note">Không yêu cầu kinh nghiệm trong lĩnh vực YouTube, MMO hay tài nguyên số. Công ty sẽ đào tạo kiến thức chuyên ngành và quy trình làm việc.</p>'+
+'<h2>IV. Chế độ lương &amp; phúc lợi</h2>'+
+'<ul><li>Lương cứng: 8.000.000 – 15.000.000 VNĐ/tháng.</li><li>Thưởng KPI theo hiệu quả kinh doanh.</li><li>Xét tăng lương định kỳ hàng năm dựa trên kết quả công việc.</li><li>Được cấp đầy đủ tài khoản AI phục vụ công việc: Claude Pro, GPT Plus, Perplexity,…</li><li>Đóng BHXH, BHYT, BHTN; nghỉ phép năm và lương tháng 13 theo quy định pháp luật.</li><li>Được đào tạo chuyên sâu về hệ sinh thái YouTube, MMO, tài nguyên số, kiếm tiền từ âm nhạc.</li></ul>'+
+'<h2>V. Thời gian &amp; địa điểm làm việc</h2>'+
+'<ul><li>Địa điểm: Phường Bình Trưng, Thủ Đức, TP. Hồ Chí Minh.</li><li>Thứ 2 – Thứ 6. Sáng 08:30 – 12:00 | Chiều 13:30 – 17:30. Nghỉ Thứ 7 &amp; Chủ Nhật.</li></ul>'+
+'<h2>Góc nghe nhạc (kênh tham khảo)</h2>'+
+'<p class="note">Các kênh dưới đây là tham khảo về nội dung tương tự. Không phải kênh của WAVES GROUP.</p>'+
+'<ul>'+
+'<li><a href="https://www.youtube.com/@NewYorkVisuals" target="_blank" rel="noopener">@NewYorkVisuals</a>: nhạc jazz và cổ điển, hình ảnh phố thị New York.</li>'+
+'<li><a href="https://www.youtube.com/@LOWMOTIF" target="_blank" rel="noopener">@LOWMOTIF</a>: playlist chill hip-hop và R&amp;B, nhạc dài.</li>'+
+'<li><a href="https://www.youtube.com/channel/UCBKzb4J4mVSdmjiOl9X_EyA" target="_blank" rel="noopener">Kênh tham khảo (theo ID)</a>: nội dung nhạc và hình ảnh thiên nhiên, phong cảnh.</li>'+
+'<li><a href="https://www.youtube.com/@yeah1music" target="_blank" rel="noopener">@yeah1music</a>: kênh nhạc tham khảo.</li>'+
+'<li><a href="https://www.youtube.com/@VieChannelMUSIC" target="_blank" rel="noopener">@VieChannelMUSIC</a>: kênh nhạc tham khảo.</li>'+
+'</ul>'
+}];
+
+(function(){
+  var body=document.body, fx=document.getElementById('fx'), ctx=fx.getContext('2d');
+  var fxbtn=document.getElementById('fxbtn'), theme='mono', fxOn=true, raf=null, parts=[];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cover=document.getElementById('cover'), envBtn=document.getElementById('envBtn'), letter=document.getElementById('letter');
+  var letterBody=document.getElementById('letterBody'), pick=document.getElementById('pick'), coverTitle=document.getElementById('coverTitle');
+  var backBtn=document.getElementById('backBtn'), toast=document.getElementById('toast');
+  var cur=0, opened=false;
+
+  function size(){fx.width=innerWidth;fx.height=innerHeight}
+  size(); addEventListener('resize',size);
+  function make(kind){
+    var n=kind==='snow'?140:50,a=[];
+    for(var i=0;i<n;i++){a.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      r:kind==='snow'?1.5+Math.random()*3:6+Math.random()*4,
+      vy:kind==='snow'?0.5+Math.random()*1.2:0.9+Math.random()*1.3,
+      sw:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*0.05,c:Math.random()})}
+    return a;
+  }
+  function draw(){
+    ctx.clearRect(0,0,fx.width,fx.height);
+    if(!fxOn||(theme!=='noel'&&theme!=='tet')){raf=null;return}
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.y+=p.vy;p.sw+=0.012;p.x+=Math.sin(p.sw)*0.7;p.rot+=p.vr;
+      if(p.y>fx.height+12){p.y=-12;p.x=Math.random()*fx.width}
+      if(p.x>fx.width+12)p.x=-12;if(p.x<-12)p.x=fx.width+12;
+      ctx.save();ctx.translate(p.x,p.y);
+      if(theme==='noel'){ctx.globalAlpha=0.95;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,p.r,0,6.283);ctx.fill()}
+      else{ctx.rotate(p.rot);ctx.globalAlpha=0.9;ctx.fillStyle=p.c<0.5?'#f7a8bd':'#ffe27a';ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*0.55,0,0,6.283);ctx.fill()}
+      ctx.restore();
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  function setFx(){
+    parts=[];
+    if(reduce||(theme!=='noel'&&theme!=='tet')||!fxOn){if(raf){cancelAnimationFrame(raf);raf=null}ctx.clearRect(0,0,fx.width,fx.height);return}
+    parts=make(theme==='noel'?'snow':'petal');
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function setTheme(t){
+    theme=t;body.className=t;
+    var btns=document.querySelectorAll('#tools [data-theme]');
+    for(var i=0;i<btns.length;i++)btns[i].classList.toggle('on',btns[i].getAttribute('data-theme')===t);
+    fxbtn.style.display=(t==='noel'||t==='tet')?'':'none';
+    setFx();
+    try{localStorage.setItem('jd.theme',t)}catch(e){}
+  }
+  fxbtn.addEventListener('click',function(){fxOn=!fxOn;fxbtn.textContent='Hiệu ứng: '+(fxOn?'bật':'tắt');setFx()});
+  var tb=document.querySelectorAll('#tools [data-theme]');
+  for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){setTheme(this.getAttribute('data-theme'))});
+
+  function fillPicker(){
+    pick.innerHTML='';
+    LETTERS.forEach(function(L,i){var o=document.createElement('option');o.value=i;o.textContent=L.label;pick.appendChild(o)});
+    pick.style.display=LETTERS.length>1?'':'none';
+  }
+  function show(i){cur=i;pick.value=i;letterBody.innerHTML=LETTERS[i].html;coverTitle.textContent=LETTERS[i].label}
+  pick.addEventListener('change',function(){show(parseInt(this.value,10))});
+
+  function openLetter(){
+    if(opened)return;opened=true;
+    var finish=function(){
+      cover.classList.add('gone');letter.classList.remove('hidden');letter.classList.add('reveal');
+      window.scrollTo(0,0);backBtn.classList.remove('hide');
+    };
+    if(reduce)return finish();
+    envBtn.classList.add('opening');setTimeout(finish,900);
+  }
+  function backToCover(){
+    opened=false;letter.classList.add('hidden');letter.classList.remove('reveal');
+    cover.classList.remove('gone');envBtn.classList.remove('opening');
+    backBtn.classList.add('hide');window.scrollTo(0,0);
+  }
+  envBtn.addEventListener('click',openLetter);
+  backBtn.addEventListener('click',backToCover);
+
+  fillPicker();
+  show(0);
+  var saved=null;try{saved=localStorage.getItem('jd.theme')}catch(e){}
+  setTheme(saved||'mono');
+})();
+</script>
+</body>
+</html>
